@@ -173,11 +173,13 @@ button,input{font:inherit}button{min-height:44px;border:1px solid #41495f;backgr
 }
 </style>
 <script src="rpg-dialogs.js?v=4-lot1-dialogs"></script>
+<link rel="stylesheet" href="design-system/characteristics/v1.0.1/characteristics.css">
+<link rel="stylesheet" href="companion-premium-ui.css?v=1.0.0">
 </head>
 <body>
 <div id="fxOverlay" aria-hidden="true"></div>
 <div class="wrap"><main class="shell" id="app">
-<section class="kentaro-top">
+<section class="kentaro-top premium-header">
   <header class="kentaro-identity">
     <div class="identity-copy">
       <div class="company-kicker">Compagnie Créole</div>
@@ -188,13 +190,18 @@ button,input{font:inherit}button{min-height:44px;border:1px solid #41495f;backgr
     <div class="kentaro-signature" aria-hidden="true"><img src="assets/icons/09_Sceau_de_l_Eclipse.webp?v=1" alt=""></div>
   </header>
   <section class="kentaro-vitals" aria-label="État de Kentaro">
-    <div class="vital hp-vital"><small>Points de vie</small><div class="hp-main-row"><input id="hpInput" type="number" min="0" max="111" value="111" aria-label="PV actuels"><b id="healthMaxHp">/ 111</b></div><div class="hp-actions"><button id="hpDamage" type="button">Dégâts</button><button id="hpHeal" type="button">Soins</button></div></div>
-    <div class="vital temp-vital"><small>PV temp</small><input id="tempHpInput" class="temp-hp-direct" type="number" min="0" step="1" value="0" inputmode="numeric" aria-label="PV temporaires"><b id="tempHpView" class="sr-only">0</b><span id="tempHpSource" class="vital-sub">aucun</span></div>
-    <div class="vital"><small>CA</small><b id="kentaroAc">18</b><span class="vital-sub">CA fiche · effets synchronisés</span></div>
-    <div class="vital"><small>Initiative</small><b>+2</b><span class="vital-sub">DEX</span></div>
-    <div class="vital"><small>DD sorts</small><b>16</b><span class="vital-sub">Occultiste</span></div>
+    <div class="vital hp-vital"><small data-premium-stat="hp">Points de vie</small><div class="hp-main-row"><input id="hpInput" type="number" min="0" max="111" value="111" aria-label="PV actuels"><b id="healthMaxHp">/ 111</b></div><div class="hp-actions"><button id="hpDamage" type="button">Dégâts</button><button id="hpHeal" type="button">Soins</button></div></div>
+    <div class="vital temp-vital"><small data-premium-stat="hp">PV temp</small><input id="tempHpInput" class="temp-hp-direct" type="number" min="0" step="1" value="0" inputmode="numeric" aria-label="PV temporaires"><b id="tempHpView" class="sr-only">0</b><span id="tempHpSource" class="vital-sub">aucun</span></div>
+    <div class="vital"><small data-premium-stat="armor">CA</small><b id="kentaroAc">18</b><span class="vital-sub">CA fiche · effets synchronisés</span></div>
+    <div class="vital"><small data-premium-stat="initiative">Initiative</small><b>+2</b><span class="vital-sub">DEX</span></div>
+    <div class="vital"><small data-premium-stat="dc">DD sorts</small><b>16</b><span class="vital-sub">Occultiste</span></div>
     <div class="vital"><small>Att. sort</small><b>+8</b><span class="vital-sub">Sorts</span></div>
     <div class="vital"><small>Lames</small><b>+10</b><span class="vital-sub">Solinar / Sélhane</span></div>
+    <div class="vital"><small data-premium-stat="mastery">Maîtrise</small><b>+4</b></div>
+    <div class="vital"><small data-premium-stat="speed">Vitesse</small><b>9 m</b></div>
+  </section>
+  <section id="premiumCharacteristics" class="rpg-ds-characteristics" aria-labelledby="premiumCharacteristicsTitle">
+    <h2 id="premiumCharacteristicsTitle" class="rpg-ds-characteristics-heading">Caractéristiques</h2>
   </section>
 </section>
 
@@ -208,13 +215,13 @@ button,input{font:inherit}button{min-height:44px;border:1px solid #41495f;backgr
   <button id="newTurn" class="turn-next">↻ Nouveau tour</button>
 </div>
 
-<nav class="tabs"><button class="tab active" data-tab="combat">⚔ Combat</button><button class="tab" data-tab="spells">✦ Sorts</button><button class="tab" data-tab="defense">◈ Défenses</button><button class="tab" data-tab="items">⌁ Inventaire</button><button class="tab" data-tab="spectre">👻 Spectre</button><button class="tab" data-tab="social">◇ Social</button><button class="tab" data-tab="journal">☷ Journal</button></nav>
+<nav class="tabs"><button class="tab active" data-tab="combat" data-premium-command="combat">Combat</button><button class="tab" data-tab="spells" data-premium-command="spells">Sorts</button><button class="tab" data-tab="defense">◈ Défenses</button><button class="tab" data-tab="items" data-premium-command="inventory">Inventaire</button><button class="tab" data-tab="spectre">👻 Spectre</button><button class="tab" data-tab="social" data-premium-command="social">Social</button><button class="tab" data-tab="journal" data-premium-command="journal">Journal</button></nav>
 
-<section class="panel active" data-panel="combat"><details data-combat-saves><summary>JDS</summary><div role="group" aria-label="Jets de sauvegarde"><button type="button" data-combat-save="FOR">FOR</button><button type="button" data-combat-save="DEX">DEX</button><button type="button" data-combat-save="CON">CON</button><button type="button" data-combat-save="INT">INT</button><button type="button" data-combat-save="SAG">SAG</button><button type="button" data-combat-save="CHA">CHA</button></div></details>
+<section class="panel active" data-panel="combat"><details data-combat-saves><summary>Réglages des jets</summary></details>
 <div class="combat-layout">
   <div class="target-stack">
     <div class="card golden target-card">
-      <div class="action-title">🎯 Cible</div>
+      <div class="action-title" data-premium-command="target">Cible</div>
       <div class="target-fields">
         <div><span class="label-mini">Cible attaquée</span><input id="currentTarget" class="compact-input" placeholder="Ex : Othrion"></div>
         <div hidden aria-hidden="true"><span class="label-mini">CA cible</span><input hidden aria-hidden="true" id="targetAC" class="compact-input" type="number" min="1" max="40" placeholder="CA"></div>
@@ -880,7 +887,7 @@ render();load(true);
 <script src="rpg-table-session.js?v=24-turns"></script><script src="rpg-resolution.js?v=5-table-free-1"></script><script src="rpg-condition-icons.js?v=1"></script><script src="rpg-connect-icon-registry.js?v=5-condition-icons"></script><script src="rpg-reactions.js?v=4-lot1-dialogs"></script><script src="kentaro-armure-malefice.js?v=4-lot1-dialogs"></script><script src="rpg-concentration.js?v=24-lot2-concentration"></script><script src="rpg-player-saves.js?v=24-lot2-inspiration"></script>
 <script src="rpg-turn-start.js?v=24-turns"></script><script src="rpg-correction-schema.js?v=4-lot3v2"></script><script src="rpg-corrections.js?v=v5-undo-revision-2"></script><script src="rpg-connect-client.js?v=24-lot2-support-sync"></script><script src="rpg-multi-target.js?v=4-lot1-dialogs"></script><script>window.RPGMultiTargetUIConfig={"bindings":[{"selector":"[data-spell=\"Perturbations synaptiques\"]","source":"Perturbations synaptiques","fields":true}],"fields":{"#synTargets":"targets","#synFails":"failures"},"manualHelp":"[data-synaptic-offline-help]"};</script><script src="rpg-effective-damage.js?v=4-lot1-dialogs"></script><script src="rpg-multi-target-ui.js?v=4-lot1-dialogs"></script>
 <script src="social-dice.js?v=4-lot1-dialogs"></script><script type="module" src="dice-engine.js?v=4-lot1-dialogs"></script>
-<script src="companion-turnbar.js?v=24-turns"></script>
+<script src="companion-turnbar.js?v=ds-v1"></script>
 <script src="rpg-health.js?v=5-table-free-1"></script>
 <script src="rpg-summons-client.js?v=4-lot1-dialogs"></script><script src="rpg-triggered-effects.js?v=4-lot1-dialogs"></script>
 <script>
@@ -1001,4 +1008,16 @@ window.CompanionRestConfirm=(kind,detail,apply)=>{
 <script>window.CompanionResultFocusConfig={name:"KENTARO AMANE",sources:["#lastResult"],labels:["#kentaro-ribbon .title"]};</script>
 <script src="companion-result-card.js?v=20261113-ux"></script>
 <script src="./last-stand-visuals.js?v=1"></script>
+<script src="design-system/characteristics/v1.0.1/characteristics.js"></script>
+<script>
+window.RPGDesignCharacteristics.mount(document.getElementById('premiumCharacteristics'), {
+  ...window.KentaroCharacteristics,
+  rollSave: ability => window.RPGPlayerSaves.prepareLocal(ability)
+});
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('companion-offline.js').catch(error => console.warn('Cache hors ligne indisponible', error));
+}
+</script>
 </body></html>
