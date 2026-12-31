@@ -19,6 +19,10 @@ try{
   const page=await browser.newPage({viewport:{width,height:820}});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(base);await page.waitForFunction(()=>window.__CompanionBridge?.read);
+  if(width===1180){
+   await page.locator('#cc-turnbar-standard').waitFor();
+   assert(await page.evaluate(()=>document.querySelector('#cc-turnbar-standard').nextElementSibling?.matches('.turn-economy')&&document.querySelector('nav.tabs').nextElementSibling?.matches('.statebar')),'main navigation precedes the secondary status row on tablet');
+  }
   const start=await page.evaluate(()=>{const s=window.__CompanionBridge.read();return{hp:s.hp,max:s.maxHp,slots:s.slots,arcaneReady:s.arcaneReady,pips:document.querySelectorAll('#slots .pip').length}});
   assert.equal(start.max,111);assert.equal(start.hp,111);assert.equal(start.slots,3);assert.equal(start.pips,3);assert.equal(start.arcaneReady,true);
   await page.evaluate(()=>document.getElementById('massSuggestion').click());
