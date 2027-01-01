@@ -27,6 +27,7 @@ const profile={
 };
 window.KentaroSocialSaves=()=>({...profile.saves});
 
+window.KentaroCharacteristics = { profile: () => ({ ...profile, masteredSaves: ['SAG', 'CHA'] }), rollCheck: ability => roll('Test ' + ability, profile.abilities[ability]) };
 let pane='skills',mode='normal';
 
 social.innerHTML=`
