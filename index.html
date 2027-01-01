@@ -176,7 +176,7 @@ button,input{font:inherit}button{min-height:44px;border:1px solid #41495f;backgr
 <link rel="stylesheet" href="design-system/characteristics/v1.0.1/characteristics.css">
 <link rel="stylesheet" href="companion-premium-ui.css?v=1.0.0">
 </head>
-<body>
+<body data-ds-companion="kentaro">
 <div id="fxOverlay" aria-hidden="true"></div>
 <div class="wrap"><main class="shell" id="app">
 <section class="kentaro-top premium-header">
@@ -217,7 +217,7 @@ button,input{font:inherit}button{min-height:44px;border:1px solid #41495f;backgr
 
 <nav class="tabs"><button class="tab active" data-tab="combat" data-premium-command="combat">Combat</button><button class="tab" data-tab="spells" data-premium-command="spells">Sorts</button><button class="tab" data-tab="defense">◈ Défenses</button><button class="tab" data-tab="items" data-premium-command="inventory">Inventaire</button><button class="tab" data-tab="spectre">👻 Spectre</button><button class="tab" data-tab="social" data-premium-command="social">Social</button><button class="tab" data-tab="journal" data-premium-command="journal">Journal</button></nav>
 
-<section class="panel active" data-panel="combat"><details data-combat-saves><summary>Réglages des jets</summary></details>
+<section class="panel active" data-panel="combat"><details data-combat-saves><summary>Effets</summary></details>
 <div class="combat-layout">
   <div class="target-stack">
     <div class="card golden target-card">
@@ -1020,4 +1020,5 @@ if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('companion-offline.js').catch(error => console.warn('Cache hors ligne indisponible', error));
 }
 </script>
+<link rel="stylesheet" href="navigation-v1.css?v=1.0.0"><style>:root{--ds-nav-surface:#201a2a;--ds-nav-edge:#655573;--ds-nav-selected:#44305d;--ds-nav-accent:#ba96d9;--ds-nav-ink:#f6e5f7;}</style><script src="navigation-v1.js?v=1.0.0"></script>
 </body></html>
