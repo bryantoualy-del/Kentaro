@@ -20,3 +20,7 @@ jobs:
         env:
           E2E_BROWSER: ${{ matrix.browser }}
         run: node e2e/level11-smoke.mjs
+      - name: Compact cockpit and voluntary saving throws
+        env:
+          E2E_BROWSER: ${{ matrix.browser }}
+        run: node e2e/compact-cockpit.mjs

@@ -154,7 +154,7 @@ button,input{font:inherit}button{min-height:44px;border:1px solid #41495f;backgr
 @media(max-width:1100px) and (min-width:601px){.kentaro-top{grid-template-columns:1fr}.kentaro-vitals{grid-template-columns:2fr repeat(3,minmax(0,1fr));gap:6px;padding:9px}.kentaro-vitals .vital{padding:7px 6px;border-radius:9px}.kentaro-vitals .vital small{font-size:8px;letter-spacing:.045em}.kentaro-vitals .vital b{font-size:17px}.kentaro-vitals .vital-sub{font-size:8px}.temp-vital{grid-column:span 2;overflow:hidden}.hp-main-row input{height:32px;min-height:32px}.hp-actions button{height:27px;min-height:27px;font-size:9px}.temp-hp-direct{height:34px;min-height:34px;font-size:15px}}
 @media(max-width:767px){.kentaro-top{display:block;margin-bottom:8px}.kentaro-identity{min-height:0;padding:12px 76px 12px 12px;border-radius:13px 13px 0 0}.kentaro-signature{width:60px;height:60px;right:8px}.kentaro-signature img{width:100%;height:100%}.kentaro-identity h1{font-size:1.65rem;line-height:1;letter-spacing:.07em}.kentaro-identity .subtitle{font-size:.78rem}.identity-tags{gap:5px;margin-top:7px}.identity-tags span{padding:3px 7px;font-size:9px}.kentaro-vitals{border-radius:0 0 13px 13px;grid-template-columns:repeat(3,minmax(0,1fr));padding:8px;gap:6px}.kentaro-vitals .vital{padding:8px 6px}.kentaro-vitals .vital small{font-size:8px;letter-spacing:.045em}.kentaro-vitals .vital b{font-size:17px}.kentaro-vitals .vital-sub{font-size:8px}.hp-vital{grid-column:1/-1}.temp-vital{grid-column:auto}.hp-main-row input{height:34px;min-height:34px}.hp-actions button{height:29px;min-height:29px;font-size:10px}.temp-hp-direct{height:34px;min-height:34px;font-size:15px}.pact-resource-strip{grid-template-columns:1fr auto}.pact-slots{grid-column:1/-1;justify-content:flex-start!important}}
 </style>
-<link rel="stylesheet" href="social-dice.css?v=3"><link rel="stylesheet" href="rpg-connect-client.css?v=rollback2330-1">
+<link rel="stylesheet" href="social-dice.css?v=compact-v1"><link rel="stylesheet" href="rpg-connect-client.css?v=rollback2330-1">
 <link rel="stylesheet" href="companion-turnbar.css?v=24-turns">
 <link rel="stylesheet" href="companion-responsive-polish.css?v=1">
 
@@ -451,6 +451,7 @@ function restore(x){pendingBefore=null;Object.keys(S).forEach(k=>delete S[k]);Ob
 function save(silent=true){try{localStorage.setItem(SAVE,JSON.stringify(S));queueMicrotask(()=>window.CompanionAPI?.sync());q('#saveStatus').textContent='Sauvegarde locale : état enregistré sur cet appareil.';if(!silent)log('💾 Partie sauvegardée.')}catch(e){if(!silent)log('❌ Sauvegarde locale indisponible.')}}
 function load(silent=true){try{const x=JSON.parse(localStorage.getItem(SAVE)||'null');if(x){Object.assign(S,x);if(typeof S.arcaneReady!=='boolean')S.arcaneReady=true;if(Number(x.maxHp)===103){S.maxHp=111;S.hp=Math.min(111,Math.max(0,Number(x.hp)||0)+(Number(x.hp)>0?8:0));S.slots=Math.min(3,Math.max(0,Number(x.slots)||0)+1);}render();if(!silent)log('↩ Sauvegarde chargée.')}}catch(e){}}
 function runFx(type){
+ if(window.CompanionCompact?.enabled()===false)return;
  const stage=q('#kentaroFxStage');
  if(stage){
    clearTimeout(stage._fxTimer);stage.className='';void stage.offsetWidth;
@@ -878,15 +879,15 @@ render();load(true);
 <script src="kentaro-journal.js?v=4-lot1-dialogs"></script>
 <script src="kentaro-session.js?v=4-lot1-dialogs"></script>
 <script src="kentaro-backup.js?v=24-lot3-validation"></script>
-<script src="kentaro-fx.js?v=4-lot1-dialogs"></script>
+<script src="kentaro-fx.js?v=compact-v1"></script>
 <script src="kentaro-social.js?v=4-lot1-dialogs"></script>
 <link rel="stylesheet" href="companion-v3-shell.css?v=2">
 <script src="kentaro-shell.js?v=4-lot1-dialogs"></script>
-<link rel="stylesheet" href="companion-feedback.css?v=audit1"><script src="companion-feedback.js?v=4-lot1-dialogs"></script>
+<link rel="stylesheet" href="companion-feedback.css?v=audit1"><script src="companion-feedback.js?v=compact-v1"></script>
 <script src="companion-api.js?v=24-lot2-inspiration"></script>
-<script src="rpg-table-session.js?v=24-turns"></script><script src="rpg-resolution.js?v=5-table-free-1"></script><script src="rpg-condition-icons.js?v=1"></script><script src="rpg-connect-icon-registry.js?v=5-condition-icons"></script><script src="rpg-reactions.js?v=4-lot1-dialogs"></script><script src="kentaro-armure-malefice.js?v=4-lot1-dialogs"></script><script src="rpg-concentration.js?v=24-lot2-concentration"></script><script src="rpg-player-saves.js?v=24-lot2-inspiration"></script>
-<script src="rpg-turn-start.js?v=24-turns"></script><script src="rpg-correction-schema.js?v=4-lot3v2"></script><script src="rpg-corrections.js?v=v5-undo-revision-2"></script><script src="rpg-connect-client.js?v=24-lot2-support-sync"></script><script src="rpg-multi-target.js?v=4-lot1-dialogs"></script><script>window.RPGMultiTargetUIConfig={"bindings":[{"selector":"[data-spell=\"Perturbations synaptiques\"]","source":"Perturbations synaptiques","fields":true}],"fields":{"#synTargets":"targets","#synFails":"failures"},"manualHelp":"[data-synaptic-offline-help]"};</script><script src="rpg-effective-damage.js?v=4-lot1-dialogs"></script><script src="rpg-multi-target-ui.js?v=4-lot1-dialogs"></script>
-<script src="social-dice.js?v=4-lot1-dialogs"></script><script type="module" src="dice-engine.js?v=4-lot1-dialogs"></script>
+<script src="rpg-table-session.js?v=compact-v1"></script><script src="rpg-resolution.js?v=5-table-free-1"></script><script src="rpg-condition-icons.js?v=1"></script><script src="rpg-connect-icon-registry.js?v=5-condition-icons"></script><script src="rpg-reactions.js?v=4-lot1-dialogs"></script><script src="kentaro-armure-malefice.js?v=4-lot1-dialogs"></script><script src="rpg-concentration.js?v=24-lot2-concentration"></script><script src="rpg-player-saves.js?v=compact-v1"></script>
+<script src="rpg-turn-start.js?v=24-turns"></script><script src="rpg-correction-schema.js?v=4-lot3v2"></script><script src="rpg-corrections.js?v=compact-v1"></script><script src="rpg-connect-client.js?v=24-lot2-support-sync"></script><script src="rpg-multi-target.js?v=4-lot1-dialogs"></script><script>window.RPGMultiTargetUIConfig={"bindings":[{"selector":"[data-spell=\"Perturbations synaptiques\"]","source":"Perturbations synaptiques","fields":true}],"fields":{"#synTargets":"targets","#synFails":"failures"},"manualHelp":"[data-synaptic-offline-help]"};</script><script src="rpg-effective-damage.js?v=4-lot1-dialogs"></script><script src="rpg-multi-target-ui.js?v=4-lot1-dialogs"></script>
+<script src="social-dice.js?v=compact-v1"></script><script type="module" src="dice-engine.js?v=compact-v1"></script>
 <script src="companion-turnbar.js?v=ds-v1"></script>
 <script src="rpg-health.js?v=5-table-free-1"></script>
 <script src="rpg-summons-client.js?v=4-lot1-dialogs"></script><script src="rpg-triggered-effects.js?v=4-lot1-dialogs"></script>
@@ -988,6 +989,7 @@ window.__CompanionBridge.triggeredEffects=q=>{const before=q.before||{},a=q.atta
 </style>
 <script>
 window.CompanionRestConfirm=(kind,detail,apply)=>{
+ if(window.CompanionCompact?.consumeRestConfirmation(kind)){apply();return;}
  let d=document.getElementById('companionRestShared');if(!d){d=document.createElement('dialog');d.id='companionRestShared';document.body.append(d)}
  d.className='companion-rest-confirm kentaro-rest';d.dataset.kind=kind;d.replaceChildren();
  const icon=document.createElement('div');icon.className='rest-symbol';icon.setAttribute('aria-hidden','true');icon.textContent=kind==='long'?'☾':'☕';
@@ -1021,4 +1023,5 @@ if ('serviceWorker' in navigator) {
 }
 </script>
 <link rel="stylesheet" href="navigation-v1.css?v=1.0.0"><style>:root{--ds-nav-surface:#201a2a;--ds-nav-edge:#655573;--ds-nav-selected:#44305d;--ds-nav-accent:#ba96d9;--ds-nav-ink:#f6e5f7;}</style><script src="navigation-v1.js?v=1.0.0"></script>
+<link rel="stylesheet" href="compact-turn.css?v=1"><script src="compact-turn.js?v=1"></script><script>window.CompanionSaveUI.bind(".rpg-ds-characteristic button:last-child",(button,mode)=>window.RPGPlayerSaves.prepareQuick(button.closest(".rpg-ds-characteristic").querySelector("strong span").textContent.trim(),mode));</script>
 </body></html>
